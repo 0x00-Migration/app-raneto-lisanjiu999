@@ -1,5 +1,5 @@
 diff --git a/app/core/contents.js b/app/core/contents.js
-index ebf0b90ffe621791af679d3dc8673b341410297a..0e673924e7ecd9dfad3a8b37d6ef2446834cc6d9 100644
+index ebf0b90ffe621791af679d3dc8673b341410297a..5c878d40a6e0384ff13e44201010cdc492501dc3 100644
 --- a/app/core/contents.js
 +++ b/app/core/contents.js
 @@ -14,7 +14,7 @@ async function handler(activePageSlug, config) {
@@ -12,7 +12,7 @@ index ebf0b90ffe621791af679d3dc8673b341410297a..0e673924e7ecd9dfad3a8b37d6ef2446
  
    filesProcessed.push({
 diff --git a/app/core/search.js b/app/core/search.js
-index f922d7678c24db154056d4111b17bba4211c29c3..08bbf51e3af3ccea371b9750981c00cf6ff902dd 100644
+index f922d7678c24db154056d4111b17bba4211c29c3..696b50c3f4ea7428b81bea28bae31e92bcfed2d7 100644
 --- a/app/core/search.js
 +++ b/app/core/search.js
 @@ -7,7 +7,7 @@ import lunr from './lunr.js';
@@ -24,3 +24,29 @@ index f922d7678c24db154056d4111b17bba4211c29c3..08bbf51e3af3ccea371b9750981c00cf
    const potentialDocuments = await Promise.all(
      rawDocuments.map((filePath) =>
        content_processors.extractDocument(contentDir, filePath, config.debug),
+diff --git a/app/functions/contentProcessors.js b/app/functions/contentProcessors.js
+index 415c09afea57c2c36a54a784f63e7b9ef5dbbcd6..231a8758a033e00cef22029ced9e69abbb4e0ea5 100644
+--- a/app/functions/contentProcessors.js
++++ b/app/functions/contentProcessors.js
+@@ -115,7 +115,7 @@ async function extractDocument(contentDir, filePath, debug) {
+     const file = await fs.readFile(filePath, 'utf8');
+     const meta = processMeta(file);
+ 
+-    const id = filePath.replace(contentDir, '').trim();
++    const id = path.relative(contentDir, filePath);
+     const title = meta.title ? meta.title : slugToTitle(id);
+     const body = file;
+ 
+diff --git a/app/index.js b/app/index.js
+index f2c12dce746af5f6a14e50c2e2ad451351d2a632..0ba6e0d0560b31f04dfb821f98fd23c8bfcf9a36 100644
+--- a/app/index.js
++++ b/app/index.js
+@@ -172,7 +172,7 @@ function initialize(config) {
+         saveUninitialized: false,
+         cookie: {
+           maxAge: COOKIE_MAX_AGE_MS,
+-          secure: process.env.NODE_ENV === 'production',
++          secure: config.session_cookie_secure ?? (process.env.NODE_ENV === 'production'),
+           httpOnly: true,
+           sameSite: 'Lax',
+         },

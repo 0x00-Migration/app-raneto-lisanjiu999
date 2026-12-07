@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { cpSync, existsSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import express from 'express';
 import raneto from 'raneto';
@@ -9,6 +9,13 @@ import language from './node_modules/raneto/app/translations/en.json';
 const assets = join(import.meta.dirname, 'node_modules');
 const contentDir = join(process.cwd(), 'pages');
 const themeDir = join(assets, '@raneto', 'theme-default');
+const secretFile = join(process.cwd(), 'session-secret');
+
+try {
+  writeFileSync(secretFile, randomBytes(32).toString('hex'), { flag: 'wx', mode: 0o600 });
+} catch (error) {
+  if (error.code !== 'EEXIST') throw error;
+}
 
 if (!existsSync(contentDir)) {
   cpSync(join(assets, 'raneto', 'content', 'pages'), contentDir, {
@@ -23,7 +30,9 @@ const app = raneto({
   theme_dir: themeDir,
   public_dir: join(themeDir, 'dist', 'public'),
   lang: language,
-  secret: randomBytes(32).toString('hex'),
+  secret: readFileSync(secretFile, 'utf8'),
+  session_cookie_secure: false,
+  session_name: 'raneto.sid',
 });
 
 const server = express();
