@@ -36,6 +36,15 @@ const app = raneto({
 });
 
 const server = express();
+server.get('/scripts/init.js', (req, res, next) => {
+  try {
+    const themeScript = readFileSync(join(themeDir, 'dist', 'public', 'scripts', 'init.js'), 'utf8');
+    const searchScript = readFileSync(join(import.meta.dirname, 'src', 'search.js'), 'utf8');
+    res.type('js').send(themeScript + '\n' + searchScript);
+  } catch (error) {
+    next(error);
+  }
+});
 server.use('/translations', express.static(join(assets, 'raneto', 'app', 'translations')));
 server.use((req, res, next) => {
   // Dopame's private socket has no remote IP for the upstream rate limiter.
