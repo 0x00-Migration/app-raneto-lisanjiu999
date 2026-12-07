@@ -1,0 +1,26 @@
+diff --git a/app/core/contents.js b/app/core/contents.js
+index ebf0b90ffe621791af679d3dc8673b341410297a..0e673924e7ecd9dfad3a8b37d6ef2446834cc6d9 100644
+--- a/app/core/contents.js
++++ b/app/core/contents.js
+@@ -14,7 +14,7 @@ async function handler(activePageSlug, config) {
+   const baseSlug = activePageSlug.split(/[\\/]/).slice(0, -1).join('/');
+   const contentDir = utils.normalizeDir(path.normalize(config.content_dir));
+ 
+-  const files = await glob(path.join(contentDir, '**', '*'));
++  const files = await glob('**/*', { cwd: contentDir, absolute: true });
+   const filesProcessed = [];
+ 
+   filesProcessed.push({
+diff --git a/app/core/search.js b/app/core/search.js
+index f922d7678c24db154056d4111b17bba4211c29c3..08bbf51e3af3ccea371b9750981c00cf6ff902dd 100644
+--- a/app/core/search.js
++++ b/app/core/search.js
+@@ -7,7 +7,7 @@ import lunr from './lunr.js';
+ 
+ async function handler(query, config) {
+   const contentDir = utils.normalizeDir(path.normalize(config.content_dir));
+-  const rawDocuments = await glob(path.join(contentDir, '**', '*.md'));
++  const rawDocuments = await glob('**/*.md', { cwd: contentDir, absolute: true });
+   const potentialDocuments = await Promise.all(
+     rawDocuments.map((filePath) =>
+       content_processors.extractDocument(contentDir, filePath, config.debug),
