@@ -10,10 +10,43 @@
   // copied into the package at build time.
   "icon": "application-x-executable",
   "entry": "/",
+  "actions": [
+    {
+      "name": "read_article",
+      "description": "读取知识库文章。path 是相对文章路径，例如 what-is-raneto 或 usage/configuration。",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "path": { "type": "string", "description": "文章相对路径，不含开头斜杠和 .md 后缀" } },
+        "required": ["path"]
+      },
+      "annotations": { "readOnly": true }
+    },
+    {
+      "name": "search_articles",
+      "description": "按关键词搜索知识库文章标题和正文，返回匹配文章及摘要。",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "query": { "type": "string", "description": "要搜索的关键词或短语" } },
+        "required": ["query"]
+      },
+      "annotations": { "readOnly": true }
+    },
+    {
+      "name": "create_category",
+      "description": "在 Raneto 知识库中新建分类。需要先用页面登录。",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "name": { "type": "string", "description": "分类名称，支持字母、数字、空格和连字符" } },
+        "required": ["name"]
+      },
+      "annotations": { "toolRisk": "risky" }
+    }
+  ],
   "backend": {
     "entry": "server.js",
     "files": [
       "src/search.js",
+      "src/actions.js",
       "node_modules/@raneto/theme-default/dist",
       "node_modules/raneto/content/pages",
       "node_modules/raneto/app/translations"

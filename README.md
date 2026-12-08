@@ -25,6 +25,14 @@
 
 已在 Windows 的 acdev 运行时通过界面验证登录后返回首页、创建分类、新建和保存文章，并在重启预览后从正文搜索结果打开该文章。干净 Dopame OS 安装、第二轮完整验收和总管 AI 操作仍待验证。验收使用上游默认演示账号。
 
+## 总管动作
+
+- `read_article`：按相对路径读取文章标题和正文，覆盖打开、阅读文章。
+- `search_articles`：按标题或正文搜索并返回文章摘要，覆盖全文搜索。
+- `create_category`：使用当前登录会话新建分类，覆盖创建分类。
+
+本地验证使用 `acdev action raneto search_articles -` 和 `acdev action raneto read_article -`，参数通过标准输入提供 JSON。新建分类动作在登录后创建 `action-verification` 作为本地测试数据。动作功能仍需在比赛指定 Dopame OS 和总管验收环境中复核。
+
 ## AI 工具
 
 使用 Codex 协助编写适配代码、构建和验证。

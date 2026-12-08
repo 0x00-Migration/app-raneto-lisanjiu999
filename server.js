@@ -33,9 +33,23 @@ const app = raneto({
   secret: readFileSync(secretFile, 'utf8'),
   session_cookie_secure: false,
   session_name: 'raneto.sid',
+  csp_nonce: true,
 });
 
 const server = express();
+const actionSource = readFileSync(join(import.meta.dirname, 'src', 'actions.js'), 'utf8');
+server.use((req, res, next) => {
+  const send = res.send.bind(res);
+  res.send = (body) => {
+    if (typeof body === 'string' && body.includes('<html')) {
+      const nonce = res.locals.csp_nonce;
+      const script = `<script type="module" nonce="${nonce}">${actionSource}</script>`;
+      body = body.replace('</body>', `${script}</body>`);
+    }
+    return send(body);
+  };
+  next();
+});
 server.get('/scripts/init.js', (req, res, next) => {
   try {
     const themeScript = readFileSync(join(themeDir, 'dist', 'public', 'scripts', 'init.js'), 'utf8');
