@@ -1,0 +1,56 @@
+diff --git a/dist/templates/edit.html b/dist/templates/edit.html
+index 8bb68dccd6d96c1d663a8f1032dd61425655ef5a..93b6c552acf2007cc0d6963d9b2ab55cfaaa2fb3 100644
+--- a/dist/templates/edit.html
++++ b/dist/templates/edit.html
+@@ -11,10 +11,10 @@
+         role="group"
+         aria-label="Editor actions"
+       >
+-        <button type="button" class="btn btn-primary close-edit">
++        <button type="button" class="btn btn-primary close-edit" aria-label="Close editor and return to article">
+           {{lang.global.close}}
+         </button>
+-        <button type="button" class="btn btn-success save-page">
++        <button type="button" class="btn btn-success save-page" aria-label="Save article">
+           {{lang.global.save}}
+         </button>
+       </div>
+@@ -102,10 +102,10 @@
+       role="group"
+       aria-label="{{lang.global.editor}}"
+     >
+-      <button type="button" class="btn btn-primary close-edit">
++      <button type="button" class="btn btn-primary close-edit" aria-label="Close editor and return to article">
+         {{lang.global.close}}
+       </button>
+-      <button type="button" class="btn btn-success save-page">
++      <button type="button" class="btn btn-success save-page" aria-label="Save article and keep editing">
+         {{lang.global.save}}
+       </button>
+     </div>
+diff --git a/dist/templates/page.html b/dist/templates/page.html
+index 3813c492f5b0f22899f68dac794d53eade73ae5c..1645df8c11ac52fe7ff4d9e09ebccbb7a2113a7d 100644
+--- a/dist/templates/page.html
++++ b/dist/templates/page.html
+@@ -33,8 +33,8 @@
+               class="add-page"
+               data-bs-toggle="modal"
+               data-bs-target="#addModal"
+-              title="{{lang.page.addPage}}"
+-              aria-label="{{lang.page.addPage}}"
++              title="{{lang.page.addPage}}: {{lang.global.mainArticles}}"
++              aria-label="{{lang.page.addPage}}: {{lang.global.mainArticles}}"
+             >
+               <span aria-hidden="true">&plus;</span>
+             </button>
+@@ -54,8 +54,8 @@
+               class="add-page"
+               data-bs-toggle="modal"
+               data-bs-target="#addModal"
+-              title="{{lang.page.addPage}}"
+-              aria-label="{{lang.page.addPage}}"
++              title="{{lang.page.addPage}}: {{title}}"
++              aria-label="{{lang.page.addPage}}: {{title}}"
+             >
+               <span aria-hidden="true">&plus;</span>
+             </button>

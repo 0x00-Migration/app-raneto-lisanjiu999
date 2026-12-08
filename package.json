@@ -17,6 +17,7 @@
     "raneto": "0.18.1"
   },
   "patchedDependencies": {
-    "raneto@0.18.1": "patches/raneto@0.18.1.patch"
+    "raneto@0.18.1": "patches/raneto@0.18.1.patch",
+    "@raneto/theme-default@0.9.0": "patches/@raneto%2Ftheme-default@0.9.0.patch"
   }
 }
